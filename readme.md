@@ -24,6 +24,13 @@ The page loads market data over the network. The checked-in source uses Poloniex
 
 If the page remains on “Loading” or shows no data, inspect the browser's Network and Console panels for API, proxy, or cross-origin failures. Serving the files locally does not restore an unavailable data provider. This repository has no backend, replacement data feed, or automated test suite.
 
+## Separate page startup from data availability
+
+1. Start the local server, open the localhost URL, and verify that the page title, range selectors, and bundled scripts load. This checks the local files, not the data providers.
+2. Open the browser's Network panel and change the pair or range once. Compare the localhost asset requests with the external data requests; record the hostname, status and browser error for any failed external call.
+3. If the assets load but data requests fail, document the result as “page loads; live data unavailable.” Do not disable browser security, send credentials to the proxy, or treat a blank chart as a pricing observation.
+4. Stop the loopback server with Ctrl+C. This is a historical chart snapshot, not an execution or monitoring tool.
+
 ## Files
 
 | File | Purpose |
